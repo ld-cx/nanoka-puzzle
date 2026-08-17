@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>奈叶香华容道</title>
+    <style>
+        /* ===== reset ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            background: #0b0710;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(180, 60, 200, 0.20) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(245, 87, 108, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(30, 10, 50, 0.9) 0%, #0b0710 100%);
+            z-index: 0;
+        }
+
+        .glow-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .glow-orbs span {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            animation: floatOrb 14s infinite alternate ease-in-out;
+        }
+        .glow-orbs span:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: #a855f7;
+            top: -10%;
+            left: -10%;
+            animation-duration: 16s;
+        }
+        .glow-orbs span:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: #f5576c;
+            bottom: -20%;
+            right: -20%;
+            animation-duration: 20s;
+            animation-delay: 2s;
+        }
+        .glow-orbs span:nth-child(3) {
+            width: 180px;
+            height: 180px;
+            background: #f093fb;
+            top: 40%;
+            left: 60%;
+            animation-duration: 12s;
+            animation-delay: 4s;
+            opacity: 0.15;
+        }
+        @keyframes floatOrb {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(50px, 30px) scale(1.2);
+            }
+        }
+
+        /* ===== 容器 ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            width: 100%;
+            background: rgba(20, 12, 30, 0.55);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-radius: 36px;
+            padding: 22px 18px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            min-height: 500px;
+            transition: min-height 0.3s;
+        }
+
+        /* ===== 页面切换 ===== */
+        .page {
+            display: none;
+            animation: pageFade 0.3s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes pageFade {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+                   开始页
+                   ============================================================ */
+        .start-page {
+            text-align: center;
+            padding: 16px 4px 8px;
+        }
+        .start-page .avatar-wrap {
+            width: 130px;
+            height: 130px;
+            margin: 6px auto 16px;
+            border-radius: 50%;
+            border: 2px solid rgba(245, 87, 108, 0.3);
+            box-shadow: 0 0 50px rgba(245, 87, 108, 0.08);
+            overflow: hidden;
+            background: #1a1128;
+            position: relative;
+        }
+        .start-page .avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .start-page .avatar-wrap .fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.12);
+            font-size: 13px;
+            background: #1a1128;
+        }
+        .start-page h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+        .start-page .sub {
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            margin-bottom: 4px;
+        }
+        .start-page .tagline {
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 13px;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        .start-page .story {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 90%;
+            margin: 0 auto 16px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 16px;
+            border-radius: 16px;
+            border-left: 3px solid rgba(245, 87, 108, 0.2);
+            text-align: left;
+        }
+        .start-page .story strong {
+            color: #f472b6;
+        }
+        .upload-area {
+            margin: 12px auto 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .upload-area .upload-label {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1.5px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .upload-area .upload-label:active {
+            transform: scale(0.94);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .upload-area .upload-label .icon {
+            margin-right: 6px;
+        }
+        .upload-area .file-info {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.2);
+        }
+        .upload-area input[type="file"] {
+            display: none;
+        }
+        .start-page .btn-start {
+            display: inline-block;
+            padding: 16px 52px;
+            border: none;
+            border-radius: 28px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            cursor: pointer;
+            box-shadow: 0 4px 32px rgba(245, 87, 108, 0.25);
+            transition: transform 0.12s, box-shadow 0.2s;
+            touch-action: manipulation;
+            letter-spacing: 1px;
+        }
+        .start-page .btn-start:active {
+            transform: scale(0.94);
+            box-shadow: 0 2px 16px rgba(245, 87, 108, 0.15);
+        }
+
+        /* ============================================================
+                   游戏页
+                   ============================================================ */
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .game-header .title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .game-header .title-group .mini-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(245, 87, 108, 0.2);
+            overflow: hidden;
+            background: #1a1128;
+            flex-shrink: 0;
+        }
+        .game-header .title-group .mini-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .game-header .title-group h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+        .game-header .title-group .badge {
+            font-size: 10px;
+            background: rgba(245, 87, 108, 0.10);
+            padding: 1px 10px;
+            border-radius: 16px;
+            border: 1px solid rgba(245, 87, 108, 0.10);
+            color: #f472b6;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .game-stats {
+            display: flex;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+        .game-stats .stat-item {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 2px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .game-stats .stat-item .num {
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;
+            min-width: 16px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+        .game-stats .stat-item .best-label {
+            font-size: 9px;
+            opacity: 0.5;
+            margin-left: 2px;
+        }
+
+        /* 工具栏 */
+        .toolbar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .toolbar .btn {
+            padding: 6px 14px;
+            font-size: 12px;
+            border-radius: 12px;
+            flex: 0 1 auto;
+            min-width: 50px;
+        }
+        .toolbar .btn-small {
+            padding: 5px 10px;
+            font-size: 11px;
+            border-radius: 10px;
+            flex: 0 1 auto;
+            min-width: 40px;
+        }
+        .toolbar .difficulty-group {
+            display: flex;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .toolbar .difficulty-group .btn {
+            padding: 4px 12px;
+            font-size: 11px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            min-width: 32px;
+        }
+        .toolbar .difficulty-group .btn.active-diff {
+            background: rgba(245, 87, 108, 0.15);
+            color: #f472b6;
+            box-shadow: 0 0 12px rgba(245, 87, 108, 0.05);
+        }
+        .toolbar .difficulty-group .btn:active {
+            transform: scale(0.92);
+        }
+
+        /* 最佳成绩行 */
+        .best-row {
+            display: flex;
+            gap: 14px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.25);
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+        }
+        .best-row span .val {
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+        }
+
+        .puzzle-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1/1;
+            margin: 4px 0 10px;
+            border-radius: 22px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5), 0 8px 32px rgba(0, 0, 0, 0.4);
+            touch-action: none;
+        }
+        .puzzle-grid {
+            display: grid;
+            width: 100%;
+            height: 100%;
+            gap: 5px;
+            padding: 5px;
+        }
+        .puzzle-grid.size-3 {
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+        }
+        .puzzle-grid.size-4 {
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+        }
+        .puzzle-grid.size-5 {
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+        }
+
+        .tile {
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.10s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.15s ease;
+            background-size: cover;
+            background-position: center;
+            background-color: #1a1128;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+            will-change: transform;
+            touch-action: none;
+        }
+        .tile:active {
+            transform: scale(0.92);
+            box-shadow: 0 0 0 2px rgba(245, 87, 108, 0.35);
+        }
+        .tile.empty {
+            background: rgba(255, 0, 0, 0.12) !important;
+            border: 2.5px solid #ff0000 !important;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.35) !important;
+            cursor: default;
+            animation: blinkEmpty 0.8s infinite alternate;
+        }
+        .tile.empty:active {
+            transform: none !important;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.35) !important;
+        }
+        @keyframes blinkEmpty {
+            from {
+                opacity: 0.5;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .tile .badge {
+            position: absolute;
+            bottom: 3px;
+            right: 5px;
+            font-size: 9px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.35);
+            padding: 0 6px;
+            border-radius: 8px;
+            backdrop-filter: blur(2px);
+            pointer-events: none;
+            font-family: monospace;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== 提示叠加层 ===== */
+        .hint-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 22px;
+            backdrop-filter: blur(6px);
+            animation: hintFade 0.3s ease;
+        }
+        .hint-overlay.show {
+            display: flex;
+        }
+        @keyframes hintFade {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .hint-overlay img {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 60px rgba(0, 0, 0, 0.6);
+            object-fit: contain;
+        }
+        .hint-overlay .hint-label {
+            position: absolute;
+            bottom: 16px;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== 台词气泡 ===== */
+        .dialogue-bubble {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            background: rgba(20, 12, 30, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(245, 87, 108, 0.15);
+            border-radius: 16px;
+            padding: 10px 20px;
+            max-width: 88%;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            font-style: italic;
+            text-align: center;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            animation: bubbleIn 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .dialogue-bubble.show {
+            opacity: 1;
+        }
+        .dialogue-bubble .speaker {
+            font-size: 10px;
+            color: rgba(245, 87, 108, 0.5);
+            font-style: normal;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+        .dialogue-bubble .quote {
+            line-height: 1.5;
+        }
+        @keyframes bubbleIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-12px) scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 8px;
+            margin: 4px 0 6px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.15s ease;
+            touch-action: manipulation;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            letter-spacing: 0.3px;
+            gap: 4px;
+            min-width: 50px;
+        }
+        .btn:active {
+            transform: scale(0.94);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: #fff;
+            border: none;
+            box-shadow: 0 3px 20px rgba(245, 87, 108, 0.25);
+        }
+        .btn-primary:active {
+            box-shadow: 0 2px 10px rgba(245, 87, 108, 0.15);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .btn-secondary:active {
+            background: rgba(255, 255, 255, 0.10);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .btn-outline:active {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .btn-success {
+            background: rgba(52, 211, 153, 0.15);
+            border: 1px solid rgba(52, 211, 153, 0.15);
+            color: #34d399;
+        }
+        .btn-success:active {
+            background: rgba(52, 211, 153, 0.25);
+        }
+
+        /* ============================================================
+                   排行榜页
+                   ============================================================ */
+        .rank-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .rank-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+        .rank-header .actions button {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 12px;
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 12px;
+            transition: background 0.15s;
+            font-weight: 400;
+        }
+        .rank-header .actions button:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .rank-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .rank-item {
+            display: flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.015);
+            border-left: 2px solid rgba(245, 87, 108, 0.10);
+            transition: background 0.15s;
+        }
+        .rank-item .pos {
+            font-weight: 700;
+            font-size: 13px;
+            min-width: 30px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+        .rank-item .pos.gold {
+            color: #fbbf24;
+        }
+        .rank-item .pos.silver {
+            color: #9ca3af;
+        }
+        .rank-item .pos.bronze {
+            color: #d97706;
+        }
+        .rank-item .rname {
+            flex: 1;
+            margin-left: 4px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            font-weight: 450;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rank-item .rscore {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 1px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            font-variant-numeric: tabular-nums;
+        }
+        .rank-item .rdate {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.15);
+            margin-left: 8px;
+            white-space: nowrap;
+        }
+        .rank-empty {
+            color: rgba(255, 255, 255, 0.12);
+            text-align: center;
+            font-size: 14px;
+            padding: 32px 0;
+            font-weight: 400;
+        }
+
+        /* ============================================================
+                   胜利弹窗
+                   ============================================================ */
+        .victory-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(28px);
+            border-radius: 22px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            padding: 16px 16px 20px;
+            animation: victoryFlash 0.55s ease;
+        }
+        .victory-overlay.show {
+            display: flex;
+        }
+        @keyframes victoryFlash {
+            0% {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            40% {
+                opacity: 1;
+                transform: scale(1.015);
+            }
+            60% {
+                transform: scale(0.99);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .victory-overlay .complete-image {
+            max-width: 80%;
+            max-height: 44%;
+            border-radius: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 60px rgba(245, 87, 108, 0.15);
+            object-fit: cover;
+            animation: meruruPop 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) 0.15s both;
+        }
+        @keyframes meruruPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.7) rotate(-3deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+        .victory-overlay .vtitle {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+        .victory-overlay .vtitle .hl {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .victory-overlay .vsub {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+            margin: 2px 0 6px;
+            font-style: italic;
+        }
+        .victory-overlay .vquote {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+            margin: 2px 0 8px;
+            padding: 4px 16px;
+            border-left: 2px solid rgba(245, 87, 108, 0.15);
+            font-style: italic;
+            max-width: 85%;
+            text-align: center;
+        }
+        .victory-overlay .vstats {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 4px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            margin-bottom: 10px;
+        }
+        .victory-overlay .v-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .victory-overlay .v-actions .btn {
+            flex: 0 1 auto;
+            padding: 8px 24px;
+            font-size: 13px;
+            border-radius: 24px;
+            min-width: 80px;
+        }
+
+        .btn-victory {
+            padding: 8px 28px;
+            border: none;
+            border-radius: 24px;
+            font-weight: 700;
+            font-size: 14px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 28px rgba(245, 87, 108, 0.20);
+            transition: transform 0.12s;
+            touch-action: manipulation;
+            letter-spacing: 0.5px;
+        }
+        .btn-victory:active {
+            transform: scale(0.94);
+        }
+
+        /* ===== 截图分享弹窗 ===== */
+        .share-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 24px;
+        }
+        .share-modal.show {
+            display: flex;
+        }
+        .share-box {
+            background: rgba(30, 18, 50, 0.96);
+            border-radius: 30px;
+            padding: 24px 20px 28px;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            animation: modalPop 0.25s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .share-box h3 {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .share-box p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .share-box .preview-wrap {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            margin-bottom: 14px;
+            background: #0b0710;
+            position: relative;
+        }
+        .share-box .preview-wrap img {
+            width: 100%;
+            display: block;
+        }
+        .share-box .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .share-box .actions .btn {
+            flex: 0 1 auto;
+            padding: 10px 24px;
+            min-width: 80px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* ============================================================
+                   名字弹窗
+                   ============================================================ */
+        .name-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 24px;
+        }
+        .name-modal.show {
+            display: flex;
+        }
+        .name-box {
+            background: rgba(30, 18, 50, 0.95);
+            border-radius: 30px;
+            padding: 32px 28px 28px;
+            max-width: 350px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            animation: modalPop 0.25s ease;
+        }
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.92) translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .name-box h3 {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .name-box p {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+        .name-box input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.04);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 18px;
+            transition: border 0.2s;
+        }
+        .name-box input:focus {
+            border-color: rgba(245, 87, 108, 0.3);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .name-box .actions {
+            display: flex;
+            gap: 12px;
+        }
+        .name-box .actions button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.10s;
+        }
+        .name-box .actions button:active {
+            transform: scale(0.94);
+        }
+        .btn-confirm {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: #fff;
+            box-shadow: 0 3px 16px rgba(245, 87, 108, 0.20);
+        }
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ============================================================
+                   底部导航
+                   ============================================================ */
+        .bottom-nav {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 14px;
+        }
+        .bottom-nav .btn {
+            flex: 1;
+            padding: 8px 8px;
+            font-size: 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            color: rgba(255, 255, 255, 0.3);
+            transition: all 0.2s;
+            flex-direction: column;
+            gap: 1px;
+            box-shadow: none;
+        }
+        .bottom-nav .btn.active-nav {
+            background: rgba(245, 87, 108, 0.08);
+            border-color: rgba(245, 87, 108, 0.12);
+            color: #f472b6;
+        }
+        .bottom-nav .btn .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* ===== 滚动条 ===== */
+        .rank-list::-webkit-scrollbar {
+            width: 3px;
+        }
+        .rank-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .rank-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 420px) {
+            .container {
+                padding: 14px 10px 16px;
+                border-radius: 28px;
+                min-height: 400px;
+            }
+            .start-page .avatar-wrap {
+                width: 100px;
+                height: 100px;
+                margin: 4px auto 12px;
+            }
+            .start-page h1 {
+                font-size: 24px;
+            }
+            .start-page .btn-start {
+                padding: 14px 32px;
+                font-size: 16px;
+            }
+            .start-page .story {
+                font-size: 12px;
+                padding: 10px 12px;
+            }
+            .game-header .title-group h2 {
+                font-size: 14px;
+            }
+            .game-header .title-group .mini-avatar {
+                width: 26px;
+                height: 26px;
+            }
+            .game-header .title-group .badge {
+                font-size: 8px;
+                padding: 0 8px;
+            }
+            .game-stats {
+                font-size: 10px;
+                gap: 4px;
+            }
+            .game-stats .stat-item {
+                padding: 2px 8px;
+            }
+            .game-stats .stat-item .num {
+                font-size: 12px;
+                min-width: 14px;
+            }
+            .toolbar .btn {
+                font-size: 10px;
+                padding: 4px 10px;
+                min-width: 36px;
+            }
+            .toolbar .difficulty-group .btn {
+                font-size: 10px;
+                padding: 3px 8px;
+                min-width: 28px;
+            }
+            .puzzle-grid {
+                gap: 4px;
+                padding: 4px;
+            }
+            .tile {
+                border-radius: 9px;
+            }
+            .tile .badge {
+                font-size: 7px;
+                bottom: 2px;
+                right: 3px;
+                padding: 0 4px;
+            }
+            .btn {
+                font-size: 11px;
+                padding: 6px 10px;
+                border-radius: 12px;
+            }
+            .bottom-nav .btn {
+                padding: 6px 4px;
+                font-size: 10px;
+            }
+            .bottom-nav .btn .nav-label {
+                font-size: 9px;
+            }
+            .rank-item {
+                padding: 5px 10px;
+            }
+            .rank-item .pos {
+                font-size: 12px;
+                min-width: 26px;
+            }
+            .rank-item .rname {
+                font-size: 12px;
+            }
+            .rank-item .rscore {
+                font-size: 10px;
+                padding: 1px 10px;
+            }
+            .rank-item .rdate {
+                font-size: 8px;
+            }
+            .victory-overlay .vtitle {
+                font-size: 18px;
+            }
+            .victory-overlay .complete-image {
+                max-width: 72%;
+                max-height: 36%;
+            }
+            .victory-overlay .vquote {
+                font-size: 11px;
+                max-width: 90%;
+            }
+            .victory-overlay .v-actions .btn {
+                font-size: 11px;
+                padding: 6px 16px;
+                min-width: 60px;
+            }
+            .dialogue-bubble {
+                font-size: 12px;
+                padding: 8px 14px;
+                max-width: 92%;
+                top: 8px;
+            }
+            .share-box {
+                padding: 18px 14px 20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                padding: 10px 6px 12px;
+                border-radius: 24px;
+            }
+            .start-page .avatar-wrap {
+                width: 80px;
+                height: 80px;
+            }
+            .start-page h1 {
+                font-size: 20px;
+            }
+            .start-page .btn-start {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            .game-header .title-group h2 {
+                font-size: 12px;
+            }
+            .puzzle-grid {
+                gap: 3px;
+                padding: 3px;
+            }
+            .tile {
+                border-radius: 7px;
+            }
+            .btn {
+                font-size: 10px;
+                padding: 5px 8px;
+            }
+            .bottom-nav .btn .nav-label {
+                font-size: 8px;
+            }
+            .victory-overlay .complete-image {
+                max-width: 65%;
+                max-height: 32%;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .container {
+                padding: 10px 12px 12px;
+                min-height: 360px;
+            }
+            .start-page .avatar-wrap {
+                width: 80px;
+                height: 80px;
+                margin: 2px auto 8px;
+            }
+            .start-page h1 {
+                font-size: 20px;
+            }
+            .start-page .btn-start {
+                padding: 10px 24px;
+                font-size: 14px;
+            }
+            .puzzle-wrapper {
+                margin: 4px 0 8px;
+            }
+            .game-header {
+                margin-bottom: 4px;
+            }
+            .game-controls {
+                margin: 2px 0 4px;
+            }
+            .bottom-nav {
+                margin-top: 8px;
+                padding-top: 8px;
+            }
+            .rank-list {
+                max-height: 140px;
+            }
+            .victory-overlay .complete-image {
+                max-height: 32%;
+            }
+            .toolbar {
+                margin-bottom: 4px;
+            }
+            .best-row {
+                font-size: 10px;
+                gap: 10px;
+                margin-bottom: 2px;
+            }
+            .dialogue-bubble {
+                font-size: 11px;
+                padding: 6px 12px;
+                top: 6px;
+            }
+        }
+
+        .img-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            background: #1a1128;
+            text-align: center;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景光晕 -->
+    <div class="glow-orbs">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- 截图分享弹窗 -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-box">
+            <h3>成绩截图</h3>
+            <p>长按图片保存，或截图分享给朋友</p>
+            <div class="preview-wrap">
+                <img id="shareImage" src="" alt="成绩截图">
+            </div>
+            <div class="actions">
+                <button class="btn btn-cancel" id="shareCloseBtn">关闭</button>
+                <button class="btn btn-primary" id="shareDownloadBtn">下载</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="app">
+
+        <!-- 开始页 -->
+        <div class="page active" id="pageStart">
+            <div class="start-page">
+                <div class="avatar-wrap">
+                    <img id="startAvatar" src="avatar.jpg" alt="奈叶香" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                    <div class="fallback" style="display:none;">avatar.jpg 未找到</div>
+                </div>
+                <h1>奈叶香华容道</h1>
+                <div class="sub">被分尸 · 拼回去</div>
+                <div class="tagline">—— 来自《魔法少女的魔女审判》</div>
+                <div class="story">
+                    <strong>黑部奈叶香</strong> 为拯救姐姐而主动进入魔女牢狱，却因触碰真相被<strong>冰上梅露露</strong>杀害，尸体被切成数块塞入处刑台……<br>
+                    现在，<strong>将她的碎片拼回原貌</strong>，让真相重见天日。
+                </div>
+
+                <!-- 自定义上传 -->
+                <div class="upload-area">
+                    <label class="upload-label" for="customUpload">
+                        上传自定义图片
+                    </label>
+                    <input type="file" id="customUpload" accept="image/*">
+                    <span class="file-info" id="fileInfo">支持 JPG / PNG，自动裁剪为正方形</span>
+                </div>
+
+                <button class="btn-start" id="btnStartGame">开始拼图</button>
+            </div>
+        </div>
+
+        <!-- 游戏页 -->
+        <div class="page" id="pageGame">
+            <div class="game-header">
+                <div class="title-group">
+                    <div class="mini-avatar">
+                        <img id="gameAvatar" src="avatar.jpg" alt="奈叶香" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-size:12px;color:rgba(255,255,255,0.08);\'>?</span>'">
+                    </div>
+                    <h2>奈叶香华容道</h2>
+                    <span class="badge">梅露露警告</span>
+                </div>
+                <div class="game-stats">
+                    <div class="stat-item">时间 <span class="num" id="timerDisplay">0</span>s</div>
+                    <div class="stat-item">步数 <span class="num" id="moveCount">0</span></div>
+                </div>
+            </div>
+
+            <!-- 最佳成绩 -->
+            <div class="best-row">
+                <span>最佳步数: <span class="val" id="bestMovesDisplay">--</span></span>
+                <span>最佳时间: <span class="val" id="bestTimeDisplay">--</span>s</span>
+                <span>难度 <span class="val" id="sizeDisplay">4×4</span></span>
+            </div>
+
+            <!-- 工具栏 -->
+            <div class="toolbar">
+                <div class="difficulty-group">
+                    <button class="btn diff-btn" data-size="3">3×3</button>
+                    <button class="btn diff-btn active-diff" data-size="4">4×4</button>
+                    <button class="btn diff-btn" data-size="5">5×5</button>
+                </div>
+                <button class="btn btn-outline btn-small" id="hintBtn">提示</button>
+                <button class="btn btn-outline btn-small" id="resetBtn">重置</button>
+            </div>
+
+            <div class="puzzle-wrapper" id="puzzleWrapper">
+                <div class="puzzle-grid size-4" id="puzzleGrid"></div>
+                <!-- 提示叠加层 -->
+                <div class="hint-overlay" id="hintOverlay">
+                    <img id="hintImage" src="" alt="原图提示">
+                    <span class="hint-label">原图预览</span>
+                </div>
+                <!-- 台词气泡 -->
+                <div class="dialogue-bubble" id="dialogueBubble">
+                    <div class="speaker">—— 黑部奈叶香 ——</div>
+                    <div class="quote" id="dialogueText">「我会为了最终能相信，而首先去怀疑。」</div>
+                </div>
+                <!-- 胜利弹窗 -->
+                <div class="victory-overlay" id="victoryOverlay">
+                    <img class="complete-image" id="winImage" src="" alt="完整拼图">
+                    <div class="vtitle">拼好了，<span class="hl">梅露露</span> 没来</div>
+                    <div class="vsub">「嘻嘻，下次再把你拆掉哦」</div>
+                    <div class="vquote" id="victoryQuote">「我会为了最终能相信，而首先去怀疑。」</div>
+                    <div class="vstats" id="victoryStats">步数：0 · 用时：0s</div>
+                    <div class="v-actions">
+                        <button class="btn-victory" id="victoryBtn">再来一局</button>
+                        <button class="btn btn-success" id="shareBtn">分享</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button class="btn btn-primary" id="shuffleBtn">打乱</button>
+                <button class="btn btn-secondary" id="resetBtn2">重置</button>
+                <button class="btn btn-outline" id="hintBtn2">提示</button>
+            </div>
+        </div>
+
+        <!-- 排行榜页 -->
+        <div class="page" id="pageRank">
+            <div class="rank-header">
+                <h2>排行榜</h2>
+                <div class="actions">
+                    <button id="clearLbBtn">清空</button>
+                </div>
+            </div>
+            <div class="rank-list" id="rankList">
+                <div class="rank-empty">还没有记录，拼好奈叶香来上榜吧</div>
+            </div>
+        </div>
+
+        <!-- 底部导航 -->
+        <div class="bottom-nav">
+            <button class="btn active-nav" data-page="pageStart">
+                <span class="nav-label">开始</span>
+            </button>
+            <button class="btn" data-page="pageGame">
+                <span class="nav-label">游戏</span>
+            </button>
+            <button class="btn" data-page="pageRank">
+                <span class="nav-label">排行</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 名字输入弹窗 -->
+    <div class="name-modal" id="nameModal">
+        <div class="name-box">
+            <h3>上榜</h3>
+            <p>输入名字记录在本地排行榜</p>
+            <input type="text" id="playerNameInput" placeholder="昵称..." maxlength="12" autocomplete="off">
+            <div class="actions">
+                <button class="btn-cancel" id="modalCancel">跳过</button>
+                <button class="btn-confirm" id="modalConfirm">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ================================================================
+            //  配置
+            // ================================================================
+            const DEFAULT_IMAGE_URL = 'nanoka.jpg';
+            const SIZE_OPTIONS = [3, 4, 5];
+            const DIALOGUES = [
+                { step: 5, text: '「我会为了最终能相信，而首先去怀疑。」' },
+                { step: 12, text: '「你死掉也无所谓，反正这条命迟早会消失。」' },
+                { step: 20, text: '「我是在利用你，所以要是发生什么意外你也要利用我。」' },
+                { step: 30, text: '「明白了。我的身后就交给你守护了。」' },
+                { step: 45, text: '「请你一定要查明真相。」' },
+                { step: 60, text: '「不要再让像我这样的魔女继续产生了。」' },
+                { step: 80, text: '「我不希望任何人再继续牺牲了。」' },
+                { step: 100, text: '「我会为了最终能相信，而首先去怀疑。」' },
+            ];
+
+            // ===== DOM =====
+            const pages = {
+                start: document.getElementById('pageStart'),
+                game: document.getElementById('pageGame'),
+                rank: document.getElementById('pageRank'),
+            };
+            const navBtns = document.querySelectorAll('.bottom-nav .btn');
+            const btnStart = document.getElementById('btnStartGame');
+
+            const gridEl = document.getElementById('puzzleGrid');
+            const moveCountEl = document.getElementById('moveCount');
+            const timerDisplay = document.getElementById('timerDisplay');
+            const shuffleBtn = document.getElementById('shuffleBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const resetBtn2 = document.getElementById('resetBtn2');
+            const hintBtn = document.getElementById('hintBtn');
+            const hintBtn2 = document.getElementById('hintBtn2');
+            const hintOverlay = document.getElementById('hintOverlay');
+            const hintImage = document.getElementById('hintImage');
+
+            const victoryOverlay = document.getElementById('victoryOverlay');
+            const victoryStats = document.getElementById('victoryStats');
+            const victoryBtn = document.getElementById('victoryBtn');
+            const victoryQuote = document.getElementById('victoryQuote');
+            const winImage = document.getElementById('winImage');
+            const shareBtn = document.getElementById('shareBtn');
+            const rankList = document.getElementById('rankList');
+            const clearLbBtn = document.getElementById('clearLbBtn');
+            const nameModal = document.getElementById('nameModal');
+            const playerNameInput = document.getElementById('playerNameInput');
+            const modalConfirm = document.getElementById('modalConfirm');
+            const modalCancel = document.getElementById('modalCancel');
+
+            const bestMovesDisplay = document.getElementById('bestMovesDisplay');
+            const bestTimeDisplay = document.getElementById('bestTimeDisplay');
+            const sizeDisplay = document.getElementById('sizeDisplay');
+
+            const dialogueBubble = document.getElementById('dialogueBubble');
+            const dialogueText = document.getElementById('dialogueText');
+
+            const shareModal = document.getElementById('shareModal');
+            const shareImage = document.getElementById('shareImage');
+            const shareCloseBtn = document.getElementById('shareCloseBtn');
+            const shareDownloadBtn = document.getElementById('shareDownloadBtn');
+
+            const customUpload = document.getElementById('customUpload');
+            const fileInfo = document.getElementById('fileInfo');
+            const diffBtns = document.querySelectorAll('.diff-btn');
+
+            // ===== 状态 =====
+            let board = [];
+            let moves = 0;
+            let seconds = 0;
+            let timerInterval = null;
+            let isGameOver = false;
+            let isPlaying = false;
+            let imageDataURL = null;
+            let originalImageDataURL = null;
+            let customImageDataURL = null;
+            let size = 4;
+            let tileSize = 0;
+            let pendingScore = null;
+            let hintTimer = null;
+            let dialogueTimer = null;
+            let shownDialogues = new Set();
+            let totalMoves = 0;
+
+            // ===== 最佳成绩 =====
+            function getBestMoves(s = size) {
+                try { return parseInt(localStorage.getItem('nanoka_bestMoves_' + s)) || Infinity; } catch { return Infinity; }
+            }
+
+            function getBestTime(s = size) {
+                try { return parseInt(localStorage.getItem('nanoka_bestTime_' + s)) || Infinity; } catch { return Infinity; }
+            }
+
+            function updateBest(moves, seconds, s = size) {
+                if (moves < getBestMoves(s)) localStorage.setItem('nanoka_bestMoves_' + s, moves);
+                if (seconds < getBestTime(s)) localStorage.setItem('nanoka_bestTime_' + s, seconds);
+                renderBestStats();
+            }
+
+            function renderBestStats() {
+                const bm = getBestMoves();
+                const bt = getBestTime();
+                bestMovesDisplay.textContent = isFinite(bm) ? bm : '--';
+                bestTimeDisplay.textContent = isFinite(bt) ? bt : '--';
+                sizeDisplay.textContent = size + '×' + size;
+            }
+
+            // ===== 页面导航 =====
+            function showPage(pageId) {
+                Object.keys(pages).forEach(key => {
+                    pages[key].classList.toggle('active', key === pageId);
+                });
+                navBtns.forEach(btn => {
+                    const target = btn.dataset.page;
+                    const expected = 'page' + pageId.charAt(0).toUpperCase() + pageId.slice(1);
+                    btn.classList.toggle('active-nav', target === expected);
+                });
+                if (pageId === 'game') {
+                    setTimeout(render, 50);
+                    renderBestStats();
+                }
+                if (pageId === 'rank') {
+                    renderLeaderboard();
+                }
+            }
+
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.page;
+                    const id = target.replace('page', '').toLowerCase();
+                    showPage(id);
+                });
+            });
+
+            btnStart.addEventListener('click', () => {
+                showPage('game');
+                if (!imageDataURL) {
+                    loadDefaultImage().then(() => { initGame(); });
+                } else {
+                    initGame();
+                }
+            });
+
+            // ===== 加载图片 =====
+            function loadImageFromURL(url) {
+                return new Promise((resolve) => {
+                    const img = new Image();
+                    img.crossOrigin = 'anonymous';
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const sz = Math.min(img.width, img.height);
+                        canvas.width = sz;
+                        canvas.height = sz;
+                        const ctx = canvas.getContext('2d');
+                        const sx = (img.width - sz) / 2;
+                        const sy = (img.height - sz) / 2;
+                        ctx.drawImage(img, sx, sy, sz, sz, 0, 0, sz, sz);
+                        const dataURL = canvas.toDataURL('image/jpeg', 0.92);
+                        resolve(dataURL);
+                    };
+                    img.onerror = function() {
+                        console.warn('图片加载失败，使用占位');
+                        const canvas = document.createElement('canvas');
+                        canvas.width = 512;
+                        canvas.height = 512;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#1a1128';
+                        ctx.fillRect(0, 0, 512, 512);
+                        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+                        ctx.font = '22px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('图片加载失败', 256, 256);
+                        resolve(canvas.toDataURL('image/jpeg'));
+                    };
+                    img.src = url;
+                });
+            }
+
+            function loadDefaultImage() {
+                return loadImageFromURL(DEFAULT_IMAGE_URL).then(dataURL => {
+                    originalImageDataURL = dataURL;
+                    imageDataURL = dataURL;
+                    hintImage.src = dataURL;
+                    return dataURL;
+                });
+            }
+
+            function useCustomImage(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const url = e.target.result;
+                    loadImageFromURL(url).then(dataURL => {
+                        customImageDataURL = dataURL;
+                        imageDataURL = dataURL;
+                        hintImage.src = dataURL;
+                        fileInfo.textContent = '已加载: ' + file.name;
+                        fileInfo.style.color = 'rgba(52,211,153,0.6)';
+                        if (pages.game.classList.contains('active')) {
+                            initGame();
+                        }
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+
+            // ===== 游戏初始化 =====
+            function initGame() {
+                const total = size * size;
+                board = [];
+                for (let i = 0; i < total; i++) board[i] = i;
+                moves = 0;
+                totalMoves = 0;
+                isGameOver = false;
+                victoryOverlay.classList.remove('show');
+                resetTimer();
+                updateStats();
+                shownDialogues = new Set();
+                dialogueBubble.classList.remove('show');
+                if (dialogueTimer) { clearTimeout(dialogueTimer);
+                    dialogueTimer = null; }
+                render();
+                renderBestStats();
+                setTimeout(() => shuffleBoard(120 + size * 20), 100);
+            }
+
+            // ===== 工具 =====
+            function getEmptyIndex() { return board.indexOf(board.length - 1); }
+
+            function getRowCol(idx, s) {
+                s = s || size;
+                return { row: Math.floor(idx / s), col: idx % s };
+            }
+
+            function isAdjacent(a, b) {
+                const r1 = getRowCol(a),
+                    r2 = getRowCol(b);
+                return Math.abs(r1.row - r2.row) + Math.abs(r1.col - r2.col) === 1;
+            }
+
+            function checkWin() {
+                for (let i = 0; i < board.length; i++) {
+                    if (board[i] !== i) return false;
+                }
+                return true;
+            }
+
+            function getNeighbors(idx, s) {
+                s = s || size;
+                const { row, col } = getRowCol(idx, s);
+                const dirs = [
+                    [-1, 0],
+                    [1, 0],
+                    [0, -1],
+                    [0, 1]
+                ];
+                const res = [];
+                for (const [dr, dc] of dirs) {
+                    const nr = row + dr,
+                        nc = col + dc;
+                    if (nr >= 0 && nr < s && nc >= 0 && nc < s) {
+                        res.push(nr * s + nc);
+                    }
+                }
+                return res;
+            }
+
+            // ===== 计时 =====
+            function startTimer() {
+                if (timerInterval) return;
+                isPlaying = true;
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    timerDisplay.textContent = seconds;
+                }, 1000);
+            }
+
+            function stopTimer() {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+            }
+
+            function resetTimer() {
+                stopTimer();
+                seconds = 0;
+                isPlaying = false;
+                timerDisplay.textContent = '0';
+            }
+
+            // ===== 打乱 =====
+            function shuffleBoard(steps) {
+                steps = steps || 180;
+                const total = size * size;
+                const empty = total - 1;
+                board = [];
+                for (let i = 0; i < total; i++) board[i] = i;
+                moves = 0;
+                totalMoves = 0;
+                isGameOver = false;
+                victoryOverlay.classList.remove('show');
+                resetTimer();
+                updateStats();
+                shownDialogues = new Set();
+                dialogueBubble.classList.remove('show');
+                if (dialogueTimer) { clearTimeout(dialogueTimer);
+                    dialogueTimer = null; }
+
+                let emptyIdx = getEmptyIndex();
+                let lastMove = -1;
+                for (let i = 0; i < steps; i++) {
+                    const neighbors = getNeighbors(emptyIdx);
+                    const candidates = neighbors.filter(n => n !== lastMove);
+                    const chosen = candidates.length > 0 ? candidates[Math.floor(Math.random() * candidates.length)] :
+                        neighbors[Math.floor(Math.random() * neighbors.length)];
+                    board[emptyIdx] = board[chosen];
+                    board[chosen] = empty;
+                    lastMove = emptyIdx;
+                    emptyIdx = chosen;
+                }
+                if (checkWin()) { shuffleBoard(steps + 30); return; }
+                moves = 0;
+                totalMoves = 0;
+                isGameOver = false;
+                resetTimer();
+                updateStats();
+                render();
+                renderBestStats();
+            }
+
+            // ===== 台词系统 =====
+            function checkDialogue(step) {
+                for (const d of DIALOGUES) {
+                    if (step === d.step && !shownDialogues.has(step)) {
+                        shownDialogues.add(step);
+                        showDialogue(d.text);
+                        break;
+                    }
+                }
+            }
+
+            function showDialogue(text) {
+                dialogueText.textContent = text;
+                dialogueBubble.classList.add('show');
+                if (dialogueTimer) { clearTimeout(dialogueTimer); }
+                dialogueTimer = setTimeout(() => {
+                    dialogueBubble.classList.remove('show');
+                    dialogueTimer = null;
+                }, 3500);
+            }
+
+            // ===== 核心移动逻辑 =====
+            function tryMove(index) {
+                const emptyIdx = getEmptyIndex();
+                const total = size * size;
+                const empty = total - 1;
+
+                if (isGameOver) return false;
+                if (index === undefined || index === null || board[index] === empty) return false;
+                if (!isAdjacent(index, emptyIdx)) return false;
+
+                if (!isPlaying && !timerInterval) startTimer();
+
+                board[emptyIdx] = board[index];
+                board[index] = empty;
+                moves++;
+                totalMoves++;
+                updateStats();
+                render();
+
+                checkDialogue(totalMoves);
+
+                if (checkWin()) {
+                    isGameOver = true;
+                    stopTimer();
+                    victoryStats.textContent = '步数：' + moves + ' · 用时：' + seconds + 's';
+                    const quotes = DIALOGUES.map(d => d.text);
+                    victoryQuote.textContent = quotes[Math.floor(Math.random() * quotes.length)] || '「我会为了最终能相信，而首先去怀疑。」';
+
+                    winImage.src = imageDataURL;
+                    winImage.onerror = function() {
+                        this.style.display = 'none';
+                        document.querySelector('.victory-overlay .vtitle').innerHTML = '拼好了，但完整图加载失败';
+                    };
+                    winImage.onload = function() {
+                        this.style.display = 'block';
+                    };
+                    if (winImage.complete && winImage.naturalHeight !== 0) {
+                        winImage.style.display = 'block';
+                    }
+
+                    updateBest(moves, seconds);
+
+                    setTimeout(() => {
+                        victoryOverlay.classList.add('show');
+                        spawnSparkles();
+                        if (moves > 0) {
+                            pendingScore = { moves, seconds };
+                            nameModal.classList.add('show');
+                            playerNameInput.value = '';
+                            playerNameInput.focus();
+                        }
+                    }, 400);
+                }
+                return true;
+            }
+
+            // ===== 提示功能 =====
+            function showHint() {
+                if (!imageDataURL) return;
+                hintOverlay.classList.add('show');
+                if (hintTimer) { clearTimeout(hintTimer); }
+                hintTimer = setTimeout(() => {
+                    hintOverlay.classList.remove('show');
+                    hintTimer = null;
+                }, 3000);
+            }
+
+            // ===== 截图分享 =====
+            function generateShareImage() {
+                return new Promise((resolve) => {
+                    const canvas = document.createElement('canvas');
+                    const w = 800,
+                        h = 600;
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+
+                    const grad = ctx.createLinearGradient(0, 0, 0, h);
+                    grad.addColorStop(0, '#1a1128');
+                    grad.addColorStop(1, '#0b0710');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+
+                    ctx.strokeStyle = 'rgba(245,87,108,0.15)';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(20, 20, w - 40, h - 40);
+
+                    ctx.fillStyle = '#f472b6';
+                    ctx.font = 'bold 28px "Segoe UI", "PingFang SC", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    ctx.fillText('奈叶香华容道', w / 2, 34);
+
+                    const img = new Image();
+                    img.crossOrigin = 'anonymous';
+                    img.onload = function() {
+                        const imgSize = Math.min(w - 120, 380);
+                        const ix = (w - imgSize) / 2;
+                        const iy = 82;
+                        ctx.shadowColor = 'rgba(245,87,108,0.15)';
+                        ctx.shadowBlur = 30;
+                        ctx.drawImage(img, ix, iy, imgSize, imgSize);
+                        ctx.shadowBlur = 0;
+
+                        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+                        ctx.lineWidth = 2;
+                        ctx.strokeRect(ix, iy, imgSize, imgSize);
+
+                        const infoY = iy + imgSize + 18;
+                        ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                        ctx.font = '16px "Segoe UI", "PingFang SC", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'top';
+                        ctx.fillText(moves + ' 步  ·  ' + seconds + ' 秒  ·  ' + size + '×' + size, w / 2, infoY);
+
+                        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+                        ctx.font = '12px "Segoe UI", "PingFang SC", sans-serif';
+                        ctx.fillText('来自《魔法少女的魔女审判》 · 奈叶香华容道', w / 2, infoY + 34);
+
+                        resolve(canvas.toDataURL('image/png'));
+                    };
+                    img.onerror = function() {
+                        const imgSize = Math.min(w - 120, 380);
+                        const ix = (w - imgSize) / 2;
+                        const iy = 82;
+                        ctx.fillStyle = 'rgba(255,255,255,0.03)';
+                        ctx.fillRect(ix, iy, imgSize, imgSize);
+                        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+                        ctx.font = '18px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('图片加载失败', w / 2, iy + imgSize / 2);
+
+                        const infoY = iy + imgSize + 18;
+                        ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                        ctx.font = '16px "Segoe UI", "PingFang SC", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'top';
+                        ctx.fillText(moves + ' 步  ·  ' + seconds + ' 秒  ·  ' + size + '×' + size, w / 2, infoY);
+
+                        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+                        ctx.font = '12px "Segoe UI", "PingFang SC", sans-serif';
+                        ctx.fillText('来自《魔法少女的魔女审判》 · 奈叶香华容道', w / 2, infoY + 34);
+
+                        resolve(canvas.toDataURL('image/png'));
+                    };
+                    img.src = imageDataURL;
+                });
+            }
+
+            function openShareModal() {
+                if (!imageDataURL) return;
+                generateShareImage().then(dataURL => {
+                    shareImage.src = dataURL;
+                    shareModal.classList.add('show');
+                });
+            }
+
+            function closeShareModal() {
+                shareModal.classList.remove('show');
+            }
+
+            // ===== 胜利特效 =====
+            function spawnSparkles() {
+                const wrapper = document.getElementById('puzzleWrapper');
+                for (let i = 0; i < 25; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    const x = Math.random() * 100;
+                    const y = Math.random() * 100;
+                    const size = 4 + Math.random() * 12;
+                    sparkle.style.left = x + '%';
+                    sparkle.style.top = y + '%';
+                    sparkle.style.width = size + 'px';
+                    sparkle.style.height = size + 'px';
+                    sparkle.style.animationDelay = Math.random() * 0.5 + 's';
+                    sparkle.style.animationDuration = 0.6 + Math.random() * 0.6 + 's';
+                    sparkle.style.background = 'radial-gradient(circle, ' + ['#f093fb', '#f5576c', '#fff', '#fbbf24'][Math
+                        .floor(Math.random() * 4)] + ', transparent)';
+                    wrapper.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 1500);
+                }
+            }
+
+            // ===== 渲染 =====
+            function render() {
+                const wrapper = document.getElementById('puzzleWrapper');
+                const rect = wrapper.getBoundingClientRect();
+                const w = rect.width - 8;
+                tileSize = w / size;
+                gridEl.className = 'puzzle-grid size-' + size;
+                gridEl.innerHTML = '';
+
+                if (!imageDataURL) {
+                    gridEl.innerHTML =
+                        '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:rgba(255,255,255,0.10);font-size:14px;">加载中...</div>';
+                    return;
+                }
+
+                const total = size * size;
+                const empty = total - 1;
+
+                for (let i = 0; i < total; i++) {
+                    const val = board[i];
+                    const tile = document.createElement('div');
+                    tile.className = 'tile';
+                    tile.dataset.index = i;
+
+                    if (val === empty) {
+                        tile.classList.add('empty');
+                    } else {
+                        const srcRow = Math.floor(val / size);
+                        const srcCol = val % size;
+                        const bgSize = w;
+                        tile.style.backgroundImage = 'url(' + imageDataURL + ')';
+                        tile.style.backgroundSize = bgSize + 'px ' + bgSize + 'px';
+                        tile.style.backgroundPosition = (-(srcCol * tileSize)) + 'px ' + (-(srcRow * tileSize)) + 'px';
+                        tile.style.backgroundColor = 'transparent';
+                        if (size <= 4) {
+                            const badge = document.createElement('span');
+                            badge.className = 'badge';
+                            badge.textContent = val + 1;
+                            tile.appendChild(badge);
+                        }
+                        tile.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const idx = parseInt(this.dataset.index);
+                            tryMove(idx);
+                        });
+                        tile.addEventListener('touchstart', function(e) {}, { passive: true });
+                    }
+                    gridEl.appendChild(tile);
+                }
+            }
+
+            function updateStats() {
+                moveCountEl.textContent = moves;
+            }
+
+            // ===== 重置 =====
+            function resetToInitial() {
+                const total = size * size;
+                board = [];
+                for (let i = 0; i < total; i++) board[i] = i;
+                moves = 0;
+                totalMoves = 0;
+                isGameOver = false;
+                victoryOverlay.classList.remove('show');
+                resetTimer();
+                updateStats();
+                shownDialogues = new Set();
+                dialogueBubble.classList.remove('show');
+                if (dialogueTimer) { clearTimeout(dialogueTimer);
+                    dialogueTimer = null; }
+                render();
+                renderBestStats();
+            }
+
+            // ===== 切换难度 =====
+            function switchSize(newSize) {
+                if (newSize === size) return;
+                size = newSize;
+                diffBtns.forEach(btn => {
+                    btn.classList.toggle('active-diff', parseInt(btn.dataset.size) === size);
+                });
+                initGame();
+            }
+
+            // ===== 排行榜 =====
+            function getLeaderboard() {
+                try {
+                    const data = localStorage.getItem('nanoka_lb');
+                    return data ? JSON.parse(data) : [];
+                } catch { return []; }
+            }
+
+            function saveLeaderboard(list) {
+                localStorage.setItem('nanoka_lb', JSON.stringify(list));
+            }
+
+            function addScore(name, moves, seconds) {
+                const list = getLeaderboard();
+                list.push({ name: name.trim() || '匿名', moves, seconds, size: size, date: new Date().toLocaleString() });
+                list.sort((a, b) => a.moves - b.moves || a.seconds - b.seconds);
+                if (list.length > 50) list.length = 50;
+                saveLeaderboard(list);
+                renderLeaderboard();
+            }
+
+            function renderLeaderboard() {
+                const list = getLeaderboard();
+                rankList.innerHTML = '';
+                if (list.length === 0) {
+                    rankList.innerHTML = '<div class="rank-empty">还没有记录，拼好奈叶香来上榜吧</div>';
+                    return;
+                }
+                list.forEach((item, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'rank-item';
+                    let posClass = '';
+                    if (idx === 0) posClass = 'gold';
+                    else if (idx === 1) posClass = 'silver';
+                    else if (idx === 2) posClass = 'bronze';
+                    const sizeInfo = item.size ? ' · ' + item.size + '×' + item.size : '';
+                    div.innerHTML =
+                        '<span class="pos ' + posClass + '">#' + (idx + 1) +
+                        '</span><span class="rname">' + escapeHtml(item.name) +
+                        '</span><span class="rscore">' + item.moves + '步 · ' + item.seconds + 's' + sizeInfo + '</span>' +
+                        '<span class="rdate">' + (item.date || '') + '</span>';
+                    rankList.appendChild(div);
+                });
+            }
+
+            function escapeHtml(str) {
+                const d = document.createElement('div');
+                d.textContent = str;
+                return d.innerHTML;
+            }
+
+            function clearLeaderboard() {
+                if (confirm('确定清空本地排行榜吗？')) {
+                    saveLeaderboard([]);
+                    renderLeaderboard();
+                }
+            }
+
+            // ===== 滑动支持 =====
+            let touchStartX = 0,
+                touchStartY = 0;
+            let touchStartIndex = -1;
+
+            document.addEventListener('touchstart', function(e) {
+                const tile = e.target.closest('.tile');
+                if (!tile || tile.classList.contains('empty')) return;
+                const idx = parseInt(tile.dataset.index);
+                if (isNaN(idx)) return;
+                touchStartIndex = idx;
+                const touch = e.touches[0];
+                touchStartX = touch.clientX;
+                touchStartY = touch.clientY;
+            }, { passive: true });
+
+            document.addEventListener('touchmove', function(e) {
+                if (touchStartIndex === -1) return;
+                e.preventDefault();
+                const touch = e.touches[0];
+                const dx = touch.clientX - touchStartX;
+                const dy = touch.clientY - touchStartY;
+                const absDx = Math.abs(dx);
+                const absDy = Math.abs(dy);
+                if (Math.max(absDx, absDy) < 20) return;
+
+                const emptyIdx = getEmptyIndex();
+                const { row: er, col: ec } = getRowCol(emptyIdx);
+                const { row: tr, col: tc } = getRowCol(touchStartIndex);
+                let targetIdx = -1;
+                if (absDx > absDy) {
+                    if (dx > 0 && tr === er && tc === ec - 1) targetIdx = emptyIdx;
+                    else if (dx < 0 && tr === er && tc === ec + 1) targetIdx = emptyIdx;
+                } else {
+                    if (dy > 0 && tc === ec && tr === er - 1) targetIdx = emptyIdx;
+                    else if (dy < 0 && tc === ec && tr === er + 1) targetIdx = emptyIdx;
+                }
+                if (targetIdx !== -1) {
+                    tryMove(touchStartIndex);
+                }
+                touchStartIndex = -1;
+            }, { passive: false });
+
+            document.addEventListener('touchend', function() {
+                touchStartIndex = -1;
+            }, { passive: true });
+
+            // ===== 键盘支持 =====
+            document.addEventListener('keydown', function(e) {
+                if (!pages.game.classList.contains('active')) return;
+                const emptyIdx = getEmptyIndex();
+                const { row, col } = getRowCol(emptyIdx);
+                let target = -1;
+                switch (e.key) {
+                    case 'ArrowUp':
+                        if (row < size - 1) target = (row + 1) * size + col;
+                        break;
+                    case 'ArrowDown':
+                        if (row > 0) target = (row - 1) * size + col;
+                        break;
+                    case 'ArrowLeft':
+                        if (col < size - 1) target = row * size + (col + 1);
+                        break;
+                    case 'ArrowRight':
+                        if (col > 0) target = row * size + (col - 1);
+                        break;
+                    case 'r':
+                    case 'R':
+                        resetToInitial();
+                        return;
+                    case 's':
+                    case 'S':
+                        shuffleBoard(120 + size * 20);
+                        return;
+                    case 'h':
+                    case 'H':
+                        showHint();
+                        return;
+                }
+                if (target !== -1) {
+                    e.preventDefault();
+                    tryMove(target);
+                }
+            });
+
+            // ===== 初始化 =====
+            async function init() {
+                await loadDefaultImage();
+                showPage('start');
+
+                diffBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const s = parseInt(btn.dataset.size);
+                        switchSize(s);
+                    });
+                });
+
+                shuffleBtn.addEventListener('click', (e) => { e.preventDefault();
+                    shuffleBoard(120 + size * 20); });
+                resetBtn.addEventListener('click', (e) => { e.preventDefault();
+                    resetToInitial(); });
+                resetBtn2.addEventListener('click', (e) => { e.preventDefault();
+                    resetToInitial(); });
+                hintBtn.addEventListener('click', showHint);
+                hintBtn2.addEventListener('click', showHint);
+                victoryBtn.addEventListener('click', (e) => { e.preventDefault();
+                    shuffleBoard(120 + size * 20); });
+                shareBtn.addEventListener('click', openShareModal);
+                clearLbBtn.addEventListener('click', clearLeaderboard);
+
+                shareCloseBtn.addEventListener('click', closeShareModal);
+                shareModal.addEventListener('click', function(e) {
+                    if (e.target === this) closeShareModal();
+                });
+                shareDownloadBtn.addEventListener('click', function() {
+                    const link = document.createElement('a');
+                    link.download = '奈叶香华容道_成绩.png';
+                    link.href = shareImage.src;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+
+                customUpload.addEventListener('change', function(e) {
+                    if (this.files && this.files[0]) {
+                        useCustomImage(this.files[0]);
+                    }
+                });
+
+                function closeModal() {
+                    nameModal.classList.remove('show');
+                    pendingScore = null;
+                }
+                modalCancel.addEventListener('click', closeModal);
+                modalConfirm.addEventListener('click', () => {
+                    const name = playerNameInput.value.trim() || '匿名';
+                    if (pendingScore) {
+                        addScore(name, pendingScore.moves, pendingScore.seconds);
+                        pendingScore = null;
+                    }
+                    closeModal();
+                });
+                playerNameInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') modalConfirm.click();
+                });
+                nameModal.addEventListener('click', (e) => {
+                    if (e.target === this) modalCancel.click();
+                });
+
+                let resizeTimer = null;
+                window.addEventListener('resize', () => {
+                    if (resizeTimer) clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => {
+                        if (pages.game.classList.contains('active')) render();
+                        resizeTimer = null;
+                    }, 100);
+                });
+                window.addEventListener('orientationchange', () => {
+                    setTimeout(() => {
+                        if (pages.game.classList.contains('active')) render();
+                    }, 350);
+                });
+
+                if (pages.game.classList.contains('active')) {
+                    initGame();
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+        })();
+    </script>
+</body>
+</html>
